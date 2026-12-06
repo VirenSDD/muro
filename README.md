@@ -87,6 +87,10 @@ El comportamiento (estado, server actions, subidas, grabación de voz) vive en `
 | `SESSION_SECRET` | 32+ caracteres | Firma de sesiones y enlaces; obligatoria en producción |
 | `SETUP_TOKEN` | 12+ caracteres | Permite la configuración inicial |
 
+## Trabajo pendiente
+
+Las tareas pendientes están descritas en [`specs/`](specs/README.md).
+
 ## Producción (gratuita)
 
 - **Base de datos**: Neon (plan gratuito). Aplica las migraciones con `npm run db:migrate`.
