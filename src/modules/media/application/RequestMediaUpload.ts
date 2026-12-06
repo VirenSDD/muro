@@ -3,6 +3,7 @@ import type { IdentifierGenerator } from "@/modules/shared/domain/IdentifierGene
 import { MediaAsset } from "../domain/MediaAsset";
 import type { MediaAssetRepository } from "../domain/MediaAssetRepository";
 import { MediaId } from "../domain/MediaId";
+import type { StorageAllowance } from "../domain/StorageAllowance";
 import type { MediaStorage, UploadTarget } from "./MediaStorage";
 
 export interface MediaUploadTicket {
@@ -14,6 +15,7 @@ export class RequestMediaUpload {
   constructor(
     private readonly assets: MediaAssetRepository,
     private readonly storage: MediaStorage,
+    private readonly allowance: StorageAllowance,
     private readonly identifiers: IdentifierGenerator,
     private readonly clock: Clock,
   ) {}
@@ -25,6 +27,7 @@ export class RequestMediaUpload {
       command.sizeInBytes,
       this.clock.now(),
     );
+    this.allowance.ensureFits(asset.sizeInBytes, await this.assets.measureUsageOfUploadedAssets());
     await this.assets.save(asset);
     const upload = await this.storage.createUploadTarget(asset.storageKey, asset.contentType, asset.sizeInBytes);
     return { mediaId: asset.id.value, upload };

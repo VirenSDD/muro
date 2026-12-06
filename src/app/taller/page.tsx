@@ -6,6 +6,7 @@ import { Baseplate } from "@/ui/primitives/Baseplate";
 import { Brick, BrickSurface } from "@/ui/primitives/Brick";
 import { Button, LinkButton } from "@/ui/primitives/Button";
 import { Masthead } from "@/ui/primitives/Masthead";
+import { StorageMeter } from "@/ui/workshop/StorageMeter";
 import { requireAuthor } from "../_server/session";
 import { NewPostForm, ReaderPasswordForm } from "./_components/WorkshopForms";
 import { signOutAuthor } from "./actions";
@@ -13,8 +14,11 @@ import styles from "./Workshop.module.css";
 
 export default async function WorkshopPage() {
   await requireAuthor();
-  const { blog, publishing } = container();
-  const posts = await publishing.listPostsForAuthor.execute();
+  const { blog, publishing, media } = container();
+  const [posts, storageUsage] = await Promise.all([
+    publishing.listPostsForAuthor.execute(),
+    media.measureStorageUsage.execute(),
+  ]);
   return (
     <Baseplate width="wide">
       <div className={styles.page}>
@@ -61,9 +65,16 @@ export default async function WorkshopPage() {
                 <NewPostForm />
               </BrickSurface>
             </Brick>
+            <Brick tone="ink" label="Espacio ocupado">
+              <BrickSurface className={styles.card}>
+                <StorageMeter usage={storageUsage} />
+              </BrickSurface>
+            </Brick>
             <Brick tone="ink" label="Acceso de lectores">
               <BrickSurface className={styles.card}>
-                <p className={styles.lead}>Una contraseña compartida para todas las personas que invites. Al cambiarla se cierran sus sesiones.</p>
+                <p className={styles.lead}>
+                  Una contraseña compartida para todas las personas que invites. Al cambiarla se cierran sus sesiones.
+                </p>
                 <ReaderPasswordForm />
               </BrickSurface>
             </Brick>

@@ -81,6 +81,7 @@ El comportamiento (estado, server actions, subidas, grabación de voz) vive en `
 | Variable | Valores | Uso |
 | --- | --- | --- |
 | `DATA_STORE` | `memory` · `postgres` | Dónde se guardan los datos |
+| `MEDIA_STORAGE_ALLOWANCE_GB` | número (por defecto `10`) | Tope de espacio para fotos, vídeos y audios; al alcanzarlo no se aceptan más subidas |
 | `DATABASE_URL` | URL de Postgres | Necesaria con `postgres`. Cualquier Postgres; en Neon usa la URL *pooled* |
 | `MEDIA_STORAGE` | `local` · `s3` | Dónde se guardan los archivos |
 | `S3_*` | Endpoint, bucket y claves | Cualquier servicio compatible con S3 (Cloudflare R2, MinIO, AWS) |

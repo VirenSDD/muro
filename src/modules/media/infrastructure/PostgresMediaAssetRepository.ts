@@ -1,9 +1,10 @@
-import { eq, inArray } from "drizzle-orm";
+import { count, eq, inArray, sum } from "drizzle-orm";
 import type { PostgresDatabase } from "@/modules/shared/infrastructure/postgres/PostgresDatabase";
 import { mediaAssets } from "@/modules/shared/infrastructure/postgres/schema";
 import { MediaAsset } from "../domain/MediaAsset";
 import type { MediaAssetRepository } from "../domain/MediaAssetRepository";
 import type { MediaId } from "../domain/MediaId";
+import { MediaUsage } from "../domain/MediaUsage";
 
 export class PostgresMediaAssetRepository implements MediaAssetRepository {
   constructor(private readonly database: PostgresDatabase) {}
@@ -32,5 +33,24 @@ export class PostgresMediaAssetRepository implements MediaAssetRepository {
         ),
       );
     return records.map((record) => MediaAsset.fromPrimitives(record));
+  }
+
+  async measureUsageOfUploadedAssets(): Promise<MediaUsage> {
+    const records = await this.database
+      .select({
+        kind: mediaAssets.kind,
+        fileCount: count(),
+        sizeInBytes: sum(mediaAssets.sizeInBytes),
+      })
+      .from(mediaAssets)
+      .where(eq(mediaAssets.status, "ready"))
+      .groupBy(mediaAssets.kind);
+    return MediaUsage.of(
+      records.map((record) => ({
+        kind: record.kind,
+        fileCount: record.fileCount,
+        sizeInBytes: Number(record.sizeInBytes ?? 0),
+      })),
+    );
   }
 }

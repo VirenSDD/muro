@@ -16,6 +16,7 @@ const messagesByCode: Record<string, string> = {
   incompatible_media: "Ese archivo no encaja con este tipo de pieza.",
   unsupported_content_type: "Ese formato de archivo no está soportado.",
   media_too_large: "El archivo es demasiado grande.",
+  storage_allowance_exceeded: "No queda espacio para este archivo. Revisa el consumo en el taller.",
   media_not_uploaded: "El archivo no terminó de subirse. Inténtalo de nuevo.",
   media_not_available: "El archivo todavía no está listo.",
   invalid_audio_duration: "No pudimos medir la duración del audio.",

@@ -3,6 +3,7 @@ import { ConfirmMediaUpload } from "@/modules/media/application/ConfirmMediaUplo
 import { FindMediaKind } from "@/modules/media/application/FindMediaKind";
 import { RequestMediaUpload } from "@/modules/media/application/RequestMediaUpload";
 import { ResolveMediaUrls } from "@/modules/media/application/ResolveMediaUrls";
+import { StorageAllowance } from "@/modules/media/domain/StorageAllowance";
 import { InMemoryMediaAssetRepository } from "@/modules/media/infrastructure/InMemoryMediaAssetRepository";
 import { MediaCatalogBridge, MediaUrlResolverBridge } from "@/composition/ContextBridges";
 import { FakeMediaStorage } from "@/test/FakeMediaStorage";
@@ -33,7 +34,7 @@ const buildPublishing = () => {
     rewriteTextPiece: new RewriteTextPiece(posts),
     attachMediaToPiece: new AttachMediaToPiece(posts, new MediaCatalogBridge(new FindMediaKind(assets))),
     publishPost: new PublishPost(posts, clock),
-    requestMediaUpload: new RequestMediaUpload(assets, storage, identifiers, clock),
+    requestMediaUpload: new RequestMediaUpload(assets, storage, StorageAllowance.ofGigabytes(10), identifiers, clock),
     confirmMediaUpload: new ConfirmMediaUpload(assets, storage),
     listPublishedPosts: new ListPublishedPosts(posts, views),
     findPublishedPost: new FindPublishedPost(posts, views),

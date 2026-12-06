@@ -10,6 +10,7 @@ const environmentSchema = z
     DATABASE_URL: z.string().optional(),
     MEDIA_STORAGE: z.enum(["local", "s3"]).default("local"),
     LOCAL_MEDIA_DIRECTORY: z.string().default(".local-media"),
+    MEDIA_STORAGE_ALLOWANCE_GB: z.coerce.number().positive().default(10),
     S3_ENDPOINT: z.string().optional(),
     S3_REGION: z.string().default("auto"),
     S3_BUCKET: z.string().optional(),

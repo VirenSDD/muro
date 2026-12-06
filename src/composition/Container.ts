@@ -7,6 +7,7 @@ import { UnlockReaderAccess } from "@/modules/access/application/UnlockReaderAcc
 import { HmacSessionSealer } from "@/modules/access/infrastructure/HmacSessionSealer";
 import { ScryptPasswordHasher } from "@/modules/access/infrastructure/ScryptPasswordHasher";
 import { ConfirmMediaUpload } from "@/modules/media/application/ConfirmMediaUpload";
+import { MeasureStorageUsage } from "@/modules/media/application/MeasureStorageUsage";
 import { FindMediaKind } from "@/modules/media/application/FindMediaKind";
 import type { MediaStorage } from "@/modules/media/application/MediaStorage";
 import { RequestMediaUpload } from "@/modules/media/application/RequestMediaUpload";
@@ -34,6 +35,7 @@ import { ListPostsForAuthor } from "@/modules/publishing/application/queries/Lis
 import { ListPublishedPosts } from "@/modules/publishing/application/queries/ListPublishedPosts";
 import { UniqueSlugAllocator } from "@/modules/publishing/application/UniqueSlugAllocator";
 import { PostViewAssembler } from "@/modules/publishing/application/views/PostViewAssembler";
+import { StorageAllowance } from "@/modules/media/domain/StorageAllowance";
 import { LocalDiskMediaStorage } from "@/modules/media/infrastructure/LocalDiskMediaStorage";
 import { RandomIdentifierGenerator } from "@/modules/shared/infrastructure/RandomIdentifierGenerator";
 import { SystemClock } from "@/modules/shared/infrastructure/SystemClock";
@@ -93,8 +95,11 @@ export class Container {
       hasAuthor: () => authors.exists(),
     };
 
+    const storageAllowance = StorageAllowance.ofGigabytes(settings.environment.MEDIA_STORAGE_ALLOWANCE_GB);
+
     this.media = {
-      requestMediaUpload: new RequestMediaUpload(mediaAssets, this.storage, identifiers, clock),
+      requestMediaUpload: new RequestMediaUpload(mediaAssets, this.storage, storageAllowance, identifiers, clock),
+      measureStorageUsage: new MeasureStorageUsage(mediaAssets, storageAllowance),
       confirmMediaUpload: new ConfirmMediaUpload(mediaAssets, this.storage),
       resolveMediaUrls: new ResolveMediaUrls(mediaAssets, this.storage),
       findMediaKind: new FindMediaKind(mediaAssets),
