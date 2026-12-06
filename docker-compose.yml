@@ -37,11 +37,15 @@ services:
     depends_on:
       object-storage:
         condition: service_healthy
-    entrypoint: >
-      /bin/sh -c "
-      until echo 's3.bucket.list' | weed shell -master=object-storage:9333 >/dev/null 2>&1; do sleep 1; done;
-      printf 's3.bucket.create -name muro-media\ns3.bucket.create -name muro-media-test\n' | weed shell -master=object-storage:9333
-      "
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        until echo "s3.bucket.list" | weed shell -master=object-storage:9333 >/dev/null 2>&1; do sleep 1; done
+        for bucket in muro-media muro-media-test; do
+          echo "s3.bucket.create -name $$bucket" | weed shell -master=object-storage:9333
+        done
+        until wget -q -O /dev/null http://object-storage:8333/healthz; do sleep 1; done
 
 volumes:
   postgres-data:
