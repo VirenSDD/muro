@@ -10,6 +10,7 @@ Al empezar una, cambia su estado; al terminarla, enlaza el pull request.
 | [003 · Limpieza de archivos huérfanos](003-limpieza-de-archivos-huerfanos.md) | Media | Pendiente |
 | [004 · Reordenar piezas arrastrando](004-reordenar-piezas-arrastrando.md) | Media | Pendiente |
 | [005 · Peticiones parciales en el almacenamiento local](005-peticiones-parciales-en-almacenamiento-local.md) | Baja | Pendiente |
+| [007 · Cambiar las credenciales de la autora](007-cambiar-credenciales-de-la-autora.md) | Media | Pendiente |
 | [006 · Invitaciones individuales para lectores](006-invitaciones-individuales.md) | Baja | Idea |
 
 ## Reglas para cualquier spec
