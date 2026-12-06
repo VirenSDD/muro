@@ -1,0 +1,101 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 36px var(--space-5);
+}
+
+.third {
+  grid-column: span 2;
+}
+
+.half {
+  grid-column: span 3;
+}
+
+.two-thirds {
+  grid-column: span 4;
+}
+
+.full {
+  grid-column: span 6;
+}
+
+@media (max-width: 760px) {
+  .third,
+  .half,
+  .two-thirds,
+  .full {
+    grid-column: 1 / -1;
+  }
+}
+
+.text {
+  padding: 28px var(--space-6);
+}
+
+.text p {
+  max-width: 68ch;
+  margin: 0 0 1em;
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.text p:last-child {
+  margin-bottom: 0;
+}
+
+.figure {
+  margin: 0;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  font-size: 14px;
+  color: var(--color-ink-soft);
+}
+
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #2a2f3a;
+}
+
+.audio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 22px;
+}
+
+.audio audio {
+  width: 100%;
+}
+
+.audioMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 14px;
+  color: var(--color-ink-soft);
+}
+
+.audioTitle {
+  margin: 0;
+  font: 600 18px var(--font-display), sans-serif;
+}
+
+.missing {
+  display: flex;
+  min-height: 160px;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-placeholder);
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}

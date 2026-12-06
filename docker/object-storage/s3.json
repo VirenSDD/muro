@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "muro-local",
+      "credentials": [{ "accessKey": "muro-local-access", "secretKey": "muro-local-only-secret" }],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

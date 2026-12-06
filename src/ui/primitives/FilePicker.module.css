@@ -1,0 +1,22 @@
+.picker {
+  position: relative;
+  display: inline-flex;
+}
+
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.input:focus-visible + label {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.picker label[aria-disabled="true"] {
+  cursor: progress;
+  opacity: 0.6;
+}

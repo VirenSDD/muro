@@ -1,0 +1,30 @@
+.baseplate {
+  min-height: 100vh;
+  background-color: var(--color-baseplate);
+  background-image: radial-gradient(circle, var(--color-stud) 6px, transparent 7px);
+  background-size: 32px 32px;
+}
+
+.container {
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-8);
+}
+
+.narrow {
+  max-width: var(--content-narrow);
+}
+
+.reading {
+  max-width: var(--content-reading);
+}
+
+.wide {
+  max-width: var(--content-wide);
+}
+
+.centered {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+}

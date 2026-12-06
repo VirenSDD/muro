@@ -1,0 +1,133 @@
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  align-items: start;
+  gap: 40px 28px;
+}
+
+.cardLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 120ms ease;
+}
+
+.cardLink:hover {
+  transform: translateY(-3px);
+}
+
+.cover {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) 18px 18px;
+}
+
+.title {
+  margin: 0;
+  font: 600 22px/1.2 var(--font-display), sans-serif;
+}
+
+.excerpt {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.studs {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.stud {
+  width: 18px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.stud-text {
+  background: var(--color-text-piece);
+}
+
+.stud-image {
+  background: var(--color-image-piece);
+}
+
+.stud-video {
+  background: var(--color-video-piece);
+}
+
+.stud-audio {
+  background: var(--color-audio-piece);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid var(--chip-color, var(--color-ink));
+  border-radius: 999px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--chip-color, var(--color-ink));
+  color: var(--chip-ink, var(--color-paper));
+}
+
+.chip-all {
+  --chip-color: var(--color-ink);
+  --chip-ink: var(--color-paper);
+}
+
+.chip-text {
+  --chip-color: var(--color-text-piece);
+  --chip-ink: var(--color-on-text-piece);
+}
+
+.chip-image {
+  --chip-color: var(--color-image-piece);
+  --chip-ink: var(--color-on-image-piece);
+}
+
+.chip-video {
+  --chip-color: var(--color-video-piece);
+  --chip-ink: var(--color-on-video-piece);
+}
+
+.chip-audio {
+  --chip-color: var(--color-audio-piece);
+  --chip-ink: var(--color-on-audio-piece);
+}
+
+.empty {
+  padding: var(--space-7) var(--space-5);
+  border: 3px dashed var(--color-line);
+  border-radius: var(--radius-brick);
+  text-align: center;
+  color: var(--color-ink-muted);
+}

@@ -1,0 +1,62 @@
+.gate {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 36px var(--space-6);
+}
+
+.gate form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font: 700 34px/1.1 var(--font-display), sans-serif;
+  text-align: center;
+}
+
+.lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-ink-soft);
+}
+
+.footnote {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+.pieces {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: var(--space-5);
+}
+
+.piece {
+  width: 44px;
+  height: 22px;
+  border-radius: 5px;
+}
+
+.text {
+  background: var(--color-text-piece);
+}
+
+.image {
+  background: var(--color-image-piece);
+}
+
+.video {
+  background: var(--color-video-piece);
+}
+
+.audio {
+  background: var(--color-audio-piece);
+}

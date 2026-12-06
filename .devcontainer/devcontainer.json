@@ -1,0 +1,19 @@
+{
+  "name": "Muro",
+  "dockerComposeFile": ["../docker-compose.yml", "docker-compose.devcontainer.yml"],
+  "service": "workspace",
+  "runServices": ["workspace", "postgres", "object-storage", "object-storage-buckets"],
+  "workspaceFolder": "/workspaces/muro",
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [3000, 8333],
+  "portsAttributes": {
+    "3000": { "label": "Muro", "onAutoForward": "openBrowser" },
+    "8333": { "label": "Object storage (S3)", "onAutoForward": "silent" }
+  },
+  "postCreateCommand": "npm ci && npm run db:migrate && npm run storage:allow-browser-uploads -- http://localhost:3000",
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "vitest.explorer", "ms-azuretools.vscode-docker"]
+    }
+  }
+}

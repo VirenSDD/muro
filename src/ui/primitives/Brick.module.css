@@ -1,0 +1,62 @@
+.brick {
+  position: relative;
+  margin-top: 10px;
+  padding: var(--space-3);
+  border-radius: var(--radius-brick);
+  background: var(--brick-color);
+  color: var(--brick-ink);
+  box-shadow: var(--shadow-brick);
+}
+
+.brick::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: var(--space-4);
+  right: var(--space-4);
+  height: 10px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(to bottom, var(--brick-color) 70%, color-mix(in srgb, var(--brick-color), black 18%));
+  mask: repeating-linear-gradient(90deg, #000 0 26px, transparent 26px 40px);
+}
+
+.text {
+  --brick-color: var(--color-text-piece);
+  --brick-ink: var(--color-on-text-piece);
+}
+
+.image {
+  --brick-color: var(--color-image-piece);
+  --brick-ink: var(--color-on-image-piece);
+}
+
+.video {
+  --brick-color: var(--color-video-piece);
+  --brick-ink: var(--color-on-video-piece);
+}
+
+.audio {
+  --brick-color: var(--color-audio-piece);
+  --brick-ink: var(--color-on-audio-piece);
+}
+
+.ink {
+  --brick-color: var(--color-ink);
+  --brick-ink: var(--color-paper);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 2px var(--space-1) 10px;
+  font: 600 13px/1.3 var(--font-body);
+}
+
+.surface {
+  overflow: hidden;
+  border-radius: var(--radius-surface);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}

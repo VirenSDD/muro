@@ -1,0 +1,48 @@
+name: muro
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: muro
+      POSTGRES_PASSWORD: muro-local-only
+      POSTGRES_DB: muro
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/create-test-database.sql:/docker-entrypoint-initdb.d/create-test-database.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U muro -d muro"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  object-storage:
+    image: chrislusf/seaweedfs:3.97
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json -ip.bind=0.0.0.0
+    ports:
+      - "${OBJECT_STORAGE_PORT:-8333}:8333"
+    volumes:
+      - object-storage-data:/data
+      - ./docker/object-storage/s3.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9333/cluster/status || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  object-storage-buckets:
+    image: chrislusf/seaweedfs:3.97
+    depends_on:
+      object-storage:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      until echo 's3.bucket.list' | weed shell -master=object-storage:9333 >/dev/null 2>&1; do sleep 1; done;
+      printf 's3.bucket.create -name muro-media\ns3.bucket.create -name muro-media-test\n' | weed shell -master=object-storage:9333
+      "
+
+volumes:
+  postgres-data:
+  object-storage-data:

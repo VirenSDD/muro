@@ -1,0 +1,47 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font: 600 14px var(--font-body);
+  color: var(--color-ink);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+.control {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: var(--color-ink);
+  font: 500 16px var(--font-body);
+}
+
+.control:focus {
+  border-color: var(--color-ink);
+}
+
+textarea.control {
+  min-height: 120px;
+  padding: var(--space-3) 14px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+select.control {
+  appearance: auto;
+}
+
+.error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-danger);
+}

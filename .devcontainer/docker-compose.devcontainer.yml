@@ -1,0 +1,24 @@
+services:
+  workspace:
+    image: mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm
+    command: sleep infinity
+    network_mode: service:object-storage
+    volumes:
+      - .:/workspaces/muro:cached
+    environment:
+      DATA_STORE: postgres
+      DATABASE_URL: postgres://muro:muro-local-only@postgres:5432/muro
+      TEST_DATABASE_URL: postgres://muro:muro-local-only@postgres:5432/muro_test
+      MEDIA_STORAGE: s3
+      S3_ENDPOINT: http://localhost:8333
+      S3_REGION: auto
+      S3_BUCKET: muro-media
+      S3_ACCESS_KEY_ID: muro-local-access
+      S3_SECRET_ACCESS_KEY: muro-local-only-secret
+      SETUP_TOKEN: devcontainer-local-setup
+      SESSION_SECRET: devcontainer-local-session-secret-not-for-production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      object-storage-buckets:
+        condition: service_completed_successfully
