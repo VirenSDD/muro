@@ -45,3 +45,4 @@ next-env.d.ts
 
 # keep the documented example environment
 !.env.example
+.neon
