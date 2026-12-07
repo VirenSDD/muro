@@ -9,6 +9,7 @@ import type {
 } from "@/modules/publishing/application/views/PieceView";
 import type { ReactNode } from "react";
 import { editorStyles } from "@/ui/editor/EditorShell";
+import { UploadProgress } from "@/ui/editor/UploadProgress";
 import { formatDuration } from "@/ui/format";
 import type { PieceType } from "@/ui/pieces/pieceAppearance";
 import { Button } from "@/ui/primitives/Button";
@@ -39,7 +40,7 @@ function TextPieceEditor({ piece }: { piece: TextPieceView }) {
 
 function ImagePieceEditor({ piece }: { piece: ImagePieceView }) {
   const { postId, run } = useEditorActions();
-  const { upload, isUploading } = useMediaUpload(piece.id);
+  const { upload, cancel, phase, compressedFraction, isUploading } = useMediaUpload(piece.id);
   const saveDescription = (altText: string, caption: string) => {
     if (altText !== piece.altText || caption !== piece.caption) {
       run(() => describeImagePiece(postId, piece.id, altText, caption));
@@ -53,11 +54,12 @@ function ImagePieceEditor({ piece }: { piece: ImagePieceView }) {
         </div>
       )}
       <FilePicker
-        label={isUploading ? "Subiendo…" : piece.imageUrl ? "Cambiar foto" : "Elegir foto"}
+        label={piece.imageUrl ? "Cambiar foto" : "Elegir foto"}
         accept="image/*"
         disabled={isUploading}
         onFile={(file) => upload(file)}
       />
+      <UploadProgress phase={phase} compressedFraction={compressedFraction} onCancel={cancel} />
       <TextField
         label="Descripción para lectores de pantalla"
         defaultValue={piece.altText}
@@ -74,7 +76,7 @@ function ImagePieceEditor({ piece }: { piece: ImagePieceView }) {
 
 function VideoPieceEditor({ piece }: { piece: VideoPieceView }) {
   const { postId, run } = useEditorActions();
-  const { upload, isUploading } = useMediaUpload(piece.id);
+  const { upload, cancel, phase, compressedFraction, isUploading } = useMediaUpload(piece.id);
   return (
     <>
       {piece.videoUrl && (
@@ -83,11 +85,12 @@ function VideoPieceEditor({ piece }: { piece: VideoPieceView }) {
         </div>
       )}
       <FilePicker
-        label={isUploading ? "Subiendo…" : piece.videoUrl ? "Cambiar vídeo" : "Elegir vídeo"}
+        label={piece.videoUrl ? "Cambiar vídeo" : "Elegir vídeo"}
         accept="video/mp4,video/quicktime,video/webm"
         disabled={isUploading}
         onFile={(file) => upload(file)}
       />
+      <UploadProgress phase={phase} compressedFraction={compressedFraction} onCancel={cancel} />
       <TextField
         label="Pie del vídeo"
         defaultValue={piece.caption}
@@ -103,7 +106,7 @@ function VideoPieceEditor({ piece }: { piece: VideoPieceView }) {
 
 function AudioPieceEditor({ piece }: { piece: AudioPieceView }) {
   const { postId, run } = useEditorActions();
-  const { upload, isUploading } = useMediaUpload(piece.id);
+  const { upload, cancel, phase, compressedFraction, isUploading } = useMediaUpload(piece.id);
   const recorder = useVoiceRecorder();
   const finishRecording = async () => {
     const recording = await recorder.stop();
@@ -124,12 +127,13 @@ function AudioPieceEditor({ piece }: { piece: AudioPieceView }) {
             </Button>
           ))}
         <FilePicker
-          label={isUploading ? "Subiendo…" : "Subir audio"}
+          label="Subir audio"
           accept="audio/*"
           disabled={isUploading || recorder.isRecording}
           onFile={async (file) => upload(file, await measureDuration(file))}
         />
       </div>
+      <UploadProgress phase={phase} compressedFraction={compressedFraction} onCancel={cancel} />
       <TextField
         label="Título de la nota"
         defaultValue={piece.title}

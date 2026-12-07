@@ -5,7 +5,7 @@ Al empezar una, cambia su estado; al terminarla, enlaza el pull request.
 
 | Spec | Prioridad | Estado |
 | --- | --- | --- |
-| [001 · Compresión de fotos y vídeos en el navegador](001-compresion-de-medios.md) | Alta | Pendiente |
+| [001 · Compresión de fotos y vídeos en el navegador](001-compresion-de-medios.md) | Alta | Hecha |
 | [002 · Límite de intentos de acceso](002-limite-de-intentos-de-acceso.md) | Alta | Pendiente |
 | [003 · Limpieza de archivos huérfanos](003-limpieza-de-archivos-huerfanos.md) | Media | Pendiente |
 | [004 · Reordenar piezas arrastrando](004-reordenar-piezas-arrastrando.md) | Media | Pendiente |

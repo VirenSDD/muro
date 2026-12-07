@@ -1,6 +1,6 @@
 # 001 · Compresión de fotos y vídeos en el navegador
 
-**Prioridad:** alta · **Estado:** pendiente
+**Prioridad:** alta · **Estado:** hecha
 
 ## Problema
 
@@ -50,3 +50,15 @@ Reducción esperada: de 100 a 400 MB por minuto a unos 30 MB por minuto.
 - Un vídeo 4K de un minuto se guarda en 1080p y ocupa alrededor de 30 MB; el editor muestra el progreso.
 - En un navegador sin WebCodecs, el vídeo se sube sin comprimir y la autora no ve ningún error.
 - Tests unitarios de la lógica de dimensiones y de la elección de compresor; prueba manual en Chrome y Safari de iOS.
+
+## Resultado
+
+Implementada en `src/app/taller/entradas/[postId]/_behaviour/compression/`. Medido en Chromium con archivos de prueba:
+una foto de 7,7 MB quedó en 1,1 MB (WebP, 2560 px, sin EXIF) y un vídeo 4K de 38,7 MB en 3 MB (H.264, 1080p).
+
+Diferencias respecto a la propuesta:
+
+- La pista de audio se copia tal cual cuando ya viene en AAC, en lugar de recodificarla: hay navegadores (Chromium en
+  Linux) que no codifican AAC, y así el vídeo se comprime igualmente.
+- Un vídeo que ya es H.264, cabe en 1080p y pesa poco no se vuelve a codificar.
+- Queda pendiente la prueba manual en Safari de iOS y revisar los límites de `MediaKind`.

@@ -1,43 +1,78 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ActionState } from "../../../../_server/ActionState";
 import { attachUploadedMedia, requestMediaUpload } from "../actions";
+import { CompressionCancelledError } from "./compression/MediaCompressor";
+import { MediaCompressors } from "./compression/MediaCompressors";
 import { useEditorActions } from "./EditorActions";
 
-const uploadFailedMessage = "La subida del archivo ha fallado. Revisa tu conexión e inténtalo de nuevo.";
+export type UploadPhase = "idle" | "compressing" | "uploading";
 
-const uploadToStorage = async (file: Blob, contentType: string): Promise<ActionState & { mediaId?: string }> => {
-  const { ticket, error } = await requestMediaUpload(contentType, file.size);
+const uploadFailedMessage = "La subida del archivo ha fallado. Revisa tu conexión e inténtalo de nuevo.";
+const compressors = MediaCompressors.inBrowser();
+const nothingToReport: ActionState = { error: null };
+
+const uploadToStorage = async (file: Blob, signal: AbortSignal): Promise<ActionState & { mediaId?: string }> => {
+  const { ticket, error } = await requestMediaUpload(file.type || "application/octet-stream", file.size);
   if (!ticket) {
     return { error };
   }
   try {
-    const response = await fetch(ticket.upload.url, { method: ticket.upload.method, headers: ticket.upload.headers, body: file });
+    const response = await fetch(ticket.upload.url, {
+      method: ticket.upload.method,
+      headers: ticket.upload.headers,
+      body: file,
+      signal,
+    });
     return response.ok ? { error: null, mediaId: ticket.mediaId } : { error: uploadFailedMessage };
   } catch {
-    return { error: uploadFailedMessage };
+    return signal.aborted ? nothingToReport : { error: uploadFailedMessage };
   }
 };
 
 export function useMediaUpload(pieceId: string) {
   const { postId, run } = useEditorActions();
-  const [isUploading, setIsUploading] = useState(false);
+  const [phase, setPhase] = useState<UploadPhase>("idle");
+  const [compressedFraction, setCompressedFraction] = useState<number | null>(null);
+  const cancellation = useRef<AbortController | null>(null);
+
+  const compress = async (file: Blob, signal: AbortSignal): Promise<Blob | null> => {
+    try {
+      return await compressors.compressorFor(file).compress(file, { signal, reportProgress: setCompressedFraction });
+    } catch (error) {
+      if (error instanceof CompressionCancelledError) {
+        return null;
+      }
+      throw error;
+    }
+  };
 
   const upload = async (file: Blob, durationInSeconds?: number) => {
-    setIsUploading(true);
+    const controller = new AbortController();
+    cancellation.current = controller;
+    setCompressedFraction(null);
+    setPhase("compressing");
     try {
+      const prepared = await compress(file, controller.signal);
+      if (!prepared || controller.signal.aborted) {
+        return;
+      }
+      setPhase("uploading");
       await run(async () => {
-        const uploaded = await uploadToStorage(file, file.type || "application/octet-stream");
+        const uploaded = await uploadToStorage(prepared, controller.signal);
         if (!uploaded.mediaId) {
           return uploaded;
         }
         return attachUploadedMedia(postId, pieceId, uploaded.mediaId, durationInSeconds);
       });
     } finally {
-      setIsUploading(false);
+      cancellation.current = null;
+      setPhase("idle");
     }
   };
 
-  return { upload, isUploading };
+  const cancel = () => cancellation.current?.abort();
+
+  return { upload, cancel, phase, compressedFraction, isUploading: phase !== "idle" };
 }
